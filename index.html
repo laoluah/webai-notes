@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes on webAI's product language</title>
+<meta name="description" content="Three things I would fix first in webAI's product copy, and the copy for the first one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FCFCFD;
+    --ink: #14131A;
+    --muted: #6E6B7B;
+    --specimen: #57545F;
+    --rule: #E4E2EC;
+    --accent: #473BCE;
+    --serif: 'Literata', Georgia, 'Times New Roman', serif;
+    --sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    --mono: 'IBM Plex Mono', 'SF Mono', Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.65;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 660px;
+    margin: 0 auto;
+    padding: 56px 28px 140px;
+  }
+
+  /* Candidate note, above the line. Everything below it is the work. */
+  .note {
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+    padding-bottom: 28px;
+    margin-bottom: 56px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .note a { color: var(--accent); }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: 34px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+  }
+
+  .deck {
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 0 0 44px;
+  }
+
+  h2 {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.4;
+    margin: 72px 0 20px;
+    padding-top: 22px;
+    border-top: 1px solid var(--rule);
+  }
+
+  h3 {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    color: var(--muted);
+    margin: 40px 0 14px;
+  }
+
+  p { margin: 0 0 20px; }
+
+  a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+  em { font-style: italic; }
+
+  /* The signature device.
+     Their copy is set as a specimen: extracted, machine-set, evidence.
+     Mine is set as prose: written, human, intended.
+     The type makes the argument. */
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin: 0 0 8px;
+  }
+  .eyebrow.now { color: var(--muted); }
+  .eyebrow.instead { color: var(--accent); }
+
+  .now-block {
+    border-left: 2px solid var(--rule);
+    padding: 2px 0 2px 20px;
+    margin: 0 0 32px;
+  }
+  .now-block p {
+    font-family: var(--mono);
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--specimen);
+    margin: 0 0 12px;
+  }
+  .now-block p:last-child { margin-bottom: 0; }
+
+  .instead-block {
+    border-left: 2px solid var(--accent);
+    padding: 2px 0 2px 20px;
+    margin: 0 0 32px;
+  }
+  .instead-block p {
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.6;
+    margin: 0 0 12px;
+  }
+  .instead-block p:last-child { margin-bottom: 0; }
+  .instead-block .ui-label {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 0 0 4px;
+  }
+  .instead-block .ui-sub {
+    font-family: var(--sans);
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 0 0 18px;
+  }
+  .instead-block .ui-sub:last-child { margin-bottom: 0; }
+  .instead-block .buttons {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.01em;
+    margin: 16px 0 0;
+  }
+
+  .rule-box {
+    border-left: 2px solid var(--accent);
+    padding: 2px 0 2px 20px;
+    margin: 0 0 32px;
+  }
+  .rule-box p {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.6;
+    margin: 0 0 8px;
+  }
+  .rule-box p:last-child { margin-bottom: 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 32px;
+    font-family: var(--sans);
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  th {
+    text-align: left;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    padding: 0 16px 10px 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: bottom;
+  }
+  th:last-child, td:last-child { padding-right: 0; }
+  td {
+    padding: 16px 16px 16px 0;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  td:first-child {
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--ink);
+  }
+  td:nth-child(2) { color: var(--muted); }
+
+  .spec-q {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    margin: 28px 0 6px;
+  }
+  .spec-a { margin: 0 0 0; }
+
+  .coda h2 { border-top: 1px solid var(--rule); }
+
+  @media (max-width: 620px) {
+    body { font-size: 17px; }
+    .wrap { padding: 40px 22px 100px; }
+    h1 { font-size: 28px; }
+    .deck { font-size: 18px; }
+    table { font-size: 13.5px; }
+    td:first-child { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <!-- ============================================================
+       LAOLU: REPLACE THE href BELOW WITH THE REAL LOOM URL BEFORE
+       YOU PUBLISH. Do not ship this page with the placeholder in.
+       ============================================================ -->
+  <div class="note">
+    Written for the UX Writer contract at webAI, July 2026.
+    I recorded a <a href="REPLACE_WITH_LOOM_URL">two minute walkthrough</a> of the three points below.
+    Everything under the line is the work.
+  </div>
+
+  <h1>Notes on webAI's product language</h1>
+  <p class="deck">Three things I would fix first, and the copy for the first one.</p>
+
+  <p><strong style="font-weight:600">Where this came from.</strong> Every quotation here is from a page webAI publishes: the developer docs, the support site, the download page and the marketing site, read on 12 July 2026. I have not used the app, so this is about the words webAI puts in public, not the strings inside the build. Some of it may already be fixed. If so, the method holds, and I would run it against the real product in week one.</p>
+
+  <h2>1. The promise and the exception are on the same page</h2>
+
+  <p>The About page opens with this.</p>
+
+  <p class="eyebrow now">Now</p>
+  <div class="now-block">
+    <p>&ldquo;Your data never leaves the device.&rdquo;</p>
+    <p>&ldquo;Privacy is structural. There's nothing to breach because there's nothing sent.&rdquo;</p>
+  </div>
+
+  <p>Further down the same page.</p>
+
+  <p class="eyebrow now">Now</p>
+  <div class="now-block">
+    <p>&ldquo;webAI includes a built-in HR Persona that communicates with an external webAI-hosted service (api.webai.com) to process queries. When you interact with the HR Persona, your messages are sent to this remote server, they are not processed on-device.&rdquo;</p>
+    <p>&ldquo;There is no way to disable it at this time.&rdquo;</p>
+    <p>&ldquo;We are actively documenting the full scope of data transmitted by this feature.&rdquo;</p>
+  </div>
+
+  <p>Both passages are true. The absolute claim sits at the top of the page. The exception sits a long way below it, and it cannot be switched off.</p>
+
+  <p>Disclosing it at all is the right instinct, and plenty of companies would not have. The problem is where it sits. Put those two passages side by side in one screenshot and you have a bad afternoon, and the people most likely to do that are the people who care most about local AI, which is to say the people you are building for.</p>
+
+  <p>None of this needs an engineer. It needs someone to write it. So here is the copy.</p>
+
+  <h3>The persona list</h3>
+
+  <p>Every persona gets a line saying where it runs. Not a warning on one of them: a property on all of them.</p>
+
+  <p class="eyebrow instead">Instead</p>
+  <div class="instead-block">
+    <p class="ui-label">HR Persona</p>
+    <p class="ui-sub">Runs on webAI's servers</p>
+    <p class="ui-label">[Every other persona]</p>
+    <p class="ui-sub">Runs on your device</p>
+  </div>
+
+  <p>Four words per row. It makes the exception legible without making it look like a fault, and it does not single anything out. The contrast does the work, and every persona you ship after this one inherits the pattern for free.</p>
+
+  <h3>The first time someone opens it</h3>
+
+  <p class="eyebrow instead">Instead</p>
+  <div class="instead-block">
+    <p class="ui-label">Before you start</p>
+    <p>HR Persona is the one part of webAI that does not run on your device. What you type here goes to a webAI server, and the answer comes back.</p>
+    <p>We cannot turn that off yet. Until we can, we will keep saying so.</p>
+    <p class="buttons">[ Continue ] &nbsp; [ Use a persona that runs locally ]</p>
+  </div>
+
+  <p>The second button matters more than the first. A disclosure with no alternative is a warning; a disclosure with an alternative is a choice.</p>
+
+  <h3>While they are in it</h3>
+
+  <p class="eyebrow instead">Instead</p>
+  <div class="instead-block">
+    <p class="ui-sub" style="margin-bottom:0">Answers come from webAI's servers</p>
+  </div>
+
+  <p>One line in the composer, always there. It should not look like an alert. In this product, where the words go is a fact about the tool rather than a warning about it, and it belongs in the furniture.</p>
+
+  <h3>The About page</h3>
+
+  <p class="eyebrow instead">Instead</p>
+  <div class="instead-block">
+    <p>Everything you do in webAI runs on your device. Your chats, your files, your models: none of it is sent anywhere.</p>
+    <p>One feature is different. The built-in HR Persona sends what you type to a webAI server, because it cannot run locally yet. You cannot switch it off at the moment, so we label it everywhere it appears, and we are publishing exactly what it sends.</p>
+    <p>If we ever add another feature that leaves your device, you will find it named here before you use it.</p>
+  </div>
+
+  <p>The promise is not weaker. It is true, which is a different thing, and it is the version that survives a journalist reading the second half of the page.</p>
+
+  <h3>The rule</h3>
+
+  <p class="eyebrow instead">Instead</p>
+  <div class="rule-box">
+    <p>Never claim that nothing is sent. Say where things go.</p>
+    <p>Anything that leaves the device says so where the user meets it, not in the docs, and in the same words every time.</p>
+  </div>
+
+  <p>That rule is the part that outlasts a four month contract. The strings are the easy bit. The rule is what stops this arriving again in the next feature, written by whoever happens to be closest to the ticket.</p>
+
+  <h2>2. There are two vocabularies and one product</h2>
+
+  <p>Somewhere between March and July, the docs stopped saying Navigator and Companion. The product is now called webAI: a desktop and browser app with personas, spaces, chats, files and search.</p>
+
+  <p>The old vocabulary is still live. The support site still publishes a glossary of Canvas, Drawer, Element, Flow and Deployment. The new docs teach Personas, Spaces, Agents, Adapters, Runtime, WebGPU, MLX and P2P. Both are one search away from a new user, and nobody is deciding which one wins.</p>
+
+  <p>Three things about that glossary. They are the sort of problem that only turns up once somebody is paid to look for it.</p>
+
+  <p>It defines the words a user could look up anywhere and leaves out the words only webAI can define. Bounding box, classifier and model accuracy are all in there. Navigator, Companion, Runtime and webFrame are not. It teaches the industry and leaves the product unexplained.</p>
+
+  <p>The definitions run in a circle. An Element is <em>&ldquo;a package of code meant to do a function such as train an AI model or show a visual output of a running flow&rdquo;</em>. A Flow is <em>&ldquo;a series of elements connected together&rdquo;</em>. Neither one can be read first.</p>
+
+  <p>And one sentence that is a truth problem rather than a typo. Model confidence, it says, <em>&ldquo;indicates the model's belief in the correctness or accuracy of its predictions&rdquo;</em>. Models do not believe things. A company whose first stated value is truth, selling AI you can trust because you own it, has published in its own glossary the one sentence that teaches people to trust a model's certainty. That is the hand-written copy anthropomorphising the model, before anyone has written the guardrails for the copy the model writes itself.</p>
+
+  <p>I cannot draft your lexicon without the build. I can give you the rules, and show what they do to the words I can see.</p>
+
+  <p><strong style="font-weight:600">One name per object.</strong> If a user can see it or click it, it has one name, in the product, in the docs, in support and on the site. In the current quickstart the thing you build is called a template, then a flow, then a set of elements, then a model, inside the same fifteen minutes.</p>
+
+  <p><strong style="font-weight:600">No word reaches a user unless it names something they can point at.</strong> Runtime, adapter, backend, inference and quantisation are precise and useful, and they belong to the people extending the platform. They should not be on a screen somebody sees in their first five minutes.</p>
+
+  <p><strong style="font-weight:600">Define what only you can define.</strong> Split the glossary in two: what things are called in webAI, and AI terms you will come across. They are not the same kind of word and they should not sit in the same list.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Word</th>
+        <th>What it does now</th>
+        <th>What I would do</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Element</td>
+        <td>Defined using &ldquo;flow&rdquo;. Flow is defined using &ldquo;elements&rdquo;.</td>
+        <td>Keep it for builders. Never show it in a first run. Define it without using the other word.</td>
+      </tr>
+      <tr>
+        <td>Drawer</td>
+        <td>Named after the interface component rather than the job.</td>
+        <td>Nobody opens a drawer. They look for a thing to add.</td>
+      </tr>
+      <tr>
+        <td>Deployment</td>
+        <td>Explains that it decouples a running flow from the Navigator interface so the flow runs independently.</td>
+        <td>The user wants something to keep working when the app is closed. Name it for that.</td>
+      </tr>
+      <tr>
+        <td>Model confidence</td>
+        <td>Describes the model's belief in its own correctness.</td>
+        <td>Rewrite, then put it in the guardrails so it cannot come back.</td>
+      </tr>
+      <tr>
+        <td>Persona</td>
+        <td>One word doing three jobs: a built-in AI character, a configurable voice, and an audience type.</td>
+        <td>One meaning. One sentence. Short enough to say out loud.</td>
+      </tr>
+      <tr>
+        <td>Navigator, Companion</td>
+        <td>Still named on the support site. Retired in the docs.</td>
+        <td>Retire them on purpose, or keep them on purpose. Currently they are being retired by accident.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. The AI speaks, and nobody has written what it is allowed to say</h2>
+
+  <p>The job ad says this role owns <em>&ldquo;the words our AI generates, not just the words we write by hand&rdquo;</em>. That is the part I want most, and it is the part that does not exist yet.</p>
+
+  <p>Personas are the largest anthropomorphism surface in software. Give a model a name and a manner and people will forgive it for being wrong, which is the opposite of what a company selling trustworthy local AI needs. That is product work, not a polish pass at the end.</p>
+
+  <p>Six questions a persona spec has to answer. Here are my answers, all of which I would expect to argue about.</p>
+
+  <p class="spec-q">Does it say &ldquo;I&rdquo;?</p>
+  <p class="spec-a">Yes. It never says &ldquo;I think&rdquo; or &ldquo;I believe&rdquo;. It says what it found and where it came from. A model that believes things is a model you cannot audit.</p>
+
+  <p class="spec-q">What does it say when it does not know?</p>
+  <p class="spec-a">That it does not know. Once. It does not hedge, apologise twice, or produce a confident answer with a disclaimer bolted onto the end.</p>
+
+  <p class="spec-q">What does it say when it is wrong and told so?</p>
+  <p class="spec-a">It corrects itself and carries on. It does not grovel. Nobody trusts a system that is sorry.</p>
+
+  <p class="spec-q">Does a persona get a personality?</p>
+  <p class="spec-a">It gets a job. Give it the smallest personality that does the job, and no backstory.</p>
+
+  <p class="spec-q">What is it never allowed to claim?</p>
+  <p class="spec-a">Certainty it does not have. Privacy properties it does not have, which is the first section of this document again. Feelings.</p>
+
+  <p class="spec-q">And the one that only webAI can answer.</p>
+  <p class="spec-a">Your AI is running on someone's laptop, offline, at two in the morning. It has no service to apologise for and no server to blame. It should not sound like a cloud assistant that has been moved onto a hard drive. Nobody has written down what it sounds like instead, and until somebody does, every string in the product is a guess.</p>
+
+  <div class="coda">
+    <h2>One more thing</h2>
+
+    <p>The app is called webAI. So is the company.</p>
+
+    <p>You cannot write &ldquo;open webAI and sign in&rdquo; without the reader pausing for half a beat. A support article cannot be titled cleanly. A person cannot recommend it to a friend without saying the company's name twice. Adobe did not call Photoshop Adobe.</p>
+
+    <p>There may be a reason for this that I cannot see from out here, and I would want to hear it before saying another word about it. From where I am standing it looks like it is being settled by default, and default is the most expensive way to name anything.</p>
+  </div>
+
+</main>
+</body>
+</html>
